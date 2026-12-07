@@ -1,0 +1,18 @@
+{
+  "name": "node-y-mysql",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "morgan": "^1.12.1",
+    "mysql": "^2.18.1",
+    "nodemon": "^3.1.14"
+  }
+}
