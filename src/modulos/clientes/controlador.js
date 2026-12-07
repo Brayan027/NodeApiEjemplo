@@ -13,8 +13,13 @@ function eliminar(body){
 }
 
 
+function agregar(body){
+    return db.agregar(TABLA,body);
+}
+
 module.exports={
 todos,
 uno,
 eliminar,
+agregar,
 }

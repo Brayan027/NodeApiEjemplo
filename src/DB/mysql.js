@@ -67,9 +67,39 @@ conexion.query(`SELECT * FROM ${tabla} WHERE id=?`,[id],(error,result)=>{
 }
 
 function agregar(tabla ,data){
+if(data && data.id==0){
+
+    return insertar(tabla,data);
+}else{
+
+    return actualizar(tabla,data);
+}
+
 
     
 }
+
+
+
+function insertar(tabla,data){
+
+return new Promise ((resolve,reject)=>{
+conexion.query(`INSERT INTO  ${tabla} SET ?`,[data],(error,result)=>{
+    return error ? reject(error): resolve(result);
+    } )
+});
+}
+
+function actualizar(tabla,data){
+
+return new Promise ((resolve,reject)=>{
+conexion.query(`UPDATE  ${tabla} SET ? WHERE id=?`,[data,data.id],(error,result)=>{
+    return error ? reject(error): resolve(result);
+    } )
+});
+}
+
+
 
 function eliminar(tabla,data){
 

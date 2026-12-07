@@ -3,6 +3,9 @@ const config= require('./config');
 const clientes=require('./modulos/clientes/rutas');
 const morgan= require('morgan');
 const app=express();
+const error=require('./red/error');
+
+
 app.use(morgan('dev'));
 
 app.use(express.json());
@@ -14,7 +17,7 @@ app.set('port',config.app.port);
 
 app.use('/api/clientes',clientes);
 
-
+app.use(error);
 
 
 
